@@ -8,7 +8,8 @@ A practical learning notebook for the **ESP32-S3-DevKitC-1** using **ESP-IDF** o
 |---|---|
 | Development board | ESP32-S3-DevKitC-1 |
 | Operating system | Windows |
-| ESP-IDF version | v6.1 |
+| ESP-IDF version (installed and tested) | v6.1 |
+| Latest stable ESP-IDF (checked 2026-12-13) | v6.1.1 |
 | Serial port | COM3 |
 | Framework | ESP-IDF |
 | Main language | C |
@@ -80,18 +81,20 @@ void app_main(void)
 
 ## 2. Windows development environment
 
-ESP-IDF was installed using Espressif's Windows installation process.
+ESP-IDF was installed using Espressif's Windows installation process. For ESP-IDF v6.0 and newer, Espressif's recommended installer is the **Espressif Installation Manager (EIM)**, available as a GUI, a CLI, a saved-configuration install, or an offline installer. EIM can be downloaded from Espressif or installed with WinGet.
+
+To move from v6.1 to the latest stable bugfix release (v6.1.1), install that version through EIM. Bugfix releases do not add features or change APIs, so existing projects should only need a rebuild and a retest. After switching, run `idf.py --version` to confirm, then `idf.py fullclean` and `idf.py build` in each project.
 
 Verified environment:
 
-- ESP-IDF: v6.1
+- ESP-IDF: v6.1 (latest stable is v6.1.1, a bugfix release)
 - Board: ESP32-S3-DevKitC-1
 - Serial port: COM3
 - `idf.py --version`: successful
 
 ### Open the ESP-IDF terminal
 
-Open the ESP-IDF terminal from the ESP-IDF Installation Manager or the installed ESP-IDF shortcut. This terminal configures the environment variables and tool paths required by ESP-IDF.
+Open the ESP-IDF terminal from the Espressif Installation Manager (EIM) or the installed ESP-IDF shortcut. This terminal configures the environment variables and tool paths required by ESP-IDF.
 
 Check the tools:
 
@@ -113,7 +116,7 @@ The COM number can change when the board is connected to a different USB port or
 
 Official references:
 
-- [ESP-IDF Windows setup](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/windows-setup.html)
+- [ESP-IDF Windows setup (ESP32-S3)](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/windows-setup.html)
 - [ESP32-S3-DevKitC-1 user guide](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide.html)
 
 ---
@@ -229,7 +232,7 @@ void app_main(void)
 
 ### Component dependencies: main/CMakeLists.txt
 
-For ESP-IDF 6.1, declare the GPIO driver dependency:
+The GPIO driver (`driver/gpio.h`) is provided by the `esp_driver_gpio` component, so declare it with `REQUIRES` or `PRIV_REQUIRES`:
 
 ```cmake
 idf_component_register(
@@ -306,7 +309,7 @@ Build and flash again. The LED should blink faster.
 - Read the first meaningful compiler or CMake error, not only the final failure line.
 - Confirm that the project target is ESP32-S3:
   `idf.py set-target esp32s3`
-- Confirm that the GPIO component dependency is declared in `main/CMakeLists.txt`.
+- Confirm that the GPIO component dependency (`esp_driver_gpio`) is declared in `main/CMakeLists.txt`.
 
 ### LED does not blink
 
@@ -340,8 +343,11 @@ Continue the manual with these topics:
 - [ESP-IDF documentation](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/)
 - [ESP32-S3 datasheet](https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf)
 - [ESP32-S3-DevKitC-1 user guide](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide.html)
+- [ESP-IDF versions and support periods](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/versions.html)
 - [ESP-IDF GPIO driver documentation](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/gpio.html)
 
 ---
+
+*Last reviewed: 2026-12-13 against ESP-IDF v6.1.1 documentation.*
 
 *Learning note: This manual records the setup and lessons covered so far. Update it as each exercise is completed and tested on the physical board.*
